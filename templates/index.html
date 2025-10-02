@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuelTrack - Monitor Your Fuel Consumption</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="droplet" class="w-8 h-8"></i>
+                <span class="text-xl font-bold">FuelTrack</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-blue-200 transition-all">Home</a>
+                <a href="#features" class="hover:text-blue-200 transition-all">Features</a>
+                <a href="#about" class="hover:text-blue-200 transition-all">About</a>
+            </div>
+            <div class="flex space-x-4">
+                <button id="loginBtn" class="px-4 py-2 rounded-lg bg-white text-blue-800 font-medium hover:bg-blue-100 transition-all">Login</button>
+                <button id="registerBtn" class="px-4 py-2 rounded-lg border border-white text-white font-medium hover:bg-blue-700 transition-all">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Track Your Fuel Consumption Easily</h1>
+                <p class="text-xl mb-8 text-blue-100">Monitor your vehicle's fuel efficiency, analyze consumption patterns, and save money on fuel costs.</p>
+                <button id="getStartedBtn" class="px-8 py-3 bg-white text-blue-800 rounded-lg font-bold hover:bg-blue-100 transition-all">Get Started</button>
+            </div>
+            <div class="md:w-1/2" data-aos="fade-left">
+                <img src="http://static.photos/technology/640x360/1" alt="Dashboard Preview" class="rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Key Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md card-hover transition-all" data-aos="fade-up">
+                    <div class="text-blue-600 mb-4">
+                        <i data-feather="bar-chart-2" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Consumption Analytics</h3>
+                    <p class="text-gray-600">Detailed analysis of your fuel consumption with interactive charts and graphs.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-blue-600 mb-4">
+                        <i data-feather="calendar" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Historical Data</h3>
+                    <p class="text-gray-600">Track and compare your fuel consumption over time to identify trends.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-blue-600 mb-4">
+                        <i data-feather="dollar-sign" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cost Savings</h3>
+                    <p class="text-gray-600">Discover opportunities to reduce fuel costs and improve efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <img src="http://static.photos/automotive/640x360/1" alt="About FuelTrack" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">About FuelTrack</h2>
+                    <p class="text-gray-600 mb-4">FuelTrack is designed to help vehicle owners monitor and optimize their fuel consumption. By tracking kilometers driven and fuel purchased, our system calculates your average consumption per 100km.</p>
+                    <p class="text-gray-600 mb-6">Our intuitive dashboard provides clear insights into your driving habits, helping you make informed decisions to reduce fuel costs and environmental impact.</p>
+                    <button id="learnMoreBtn" class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-all">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i data-feather="droplet" class="w-6 h-6"></i>
+                        <span class="text-lg font-bold">FuelTrack</span>
+                    </div>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-blue-300 transition-all">Privacy Policy</a>
+                    <a href="#" class="hover:text-blue-300 transition-all">Terms of Service</a>
+                    <a href="#" class="hover:text-blue-300 transition-all">Contact</a>
+                </div>
+            </div>
+            <div class="mt-6 text-center text-gray-400 text-sm">
+                &copy; 2023 FuelTrack. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 w-full max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Login</h3>
+                <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700" title="Close Login Modal" aria-label="Close Login Modal">
+                    <i data-feather="x"></i>
+                    <span class="sr-only">Close</span>
+                </button>
+            </div>
+            <form id="loginForm" method="POST" action="/login">
+                <div class="mb-4">
+                    <label for="loginEmail" class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" id="loginEmail" name="loginEmail" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label for="loginPassword" class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" id="loginPassword" name="loginPassword" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-all">Login</button>
+            </form>
+            <div class="mt-4 text-center">
+                <p class="text-gray-600">Don't have an account? <button id="switchToRegister" class="text-blue-600 hover:underline">Register</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 w-full max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Register</h3>
+                <button id="closeRegisterModal" class="text-gray-500 hover:text-gray-700" title="Close Register Modal" aria-label="Close Register Modal">
+                    <i data-feather="x"></i>
+                    <span class="sr-only">Close</span>
+                </button>
+            </div>
+            <form id="registerForm" method="POST" action="/register">
+                <div class="mb-4">
+                    <label for="registerName" class="block text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="registerName" name="registerName" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label for="registerEmail" class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" id="registerEmail" name="registerEmail" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label for="registerPassword" class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" id="registerPassword" name="registerPassword" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label for="registerConfirmPassword" class="block text-gray-700 mb-2">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" name="registerConfirmPassword" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-all">Register</button>
+            </form>
+            <div class="mt-4 text-center">
+                <p class="text-gray-600">Already have an account? <button id="switchToLogin" class="text-blue-600 hover:underline">Login</button></p>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script>
+        // Initialize AOS and Feather Icons
+        AOS.init();
+        feather.replace();
+        
+        // Modal functionality
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+        });
+        
+        registerBtn.addEventListener('click', () => {
+            registerModal.classList.remove('hidden');
+        });
+        
+        getStartedBtn.addEventListener('click', () => {
+            registerModal.classList.remove('hidden');
+        });
+        
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+        });
+        
+        closeRegisterModal.addEventListener('click', () => {
+            registerModal.classList.add('hidden');
+        });
+        
+        switchToRegister.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+            registerModal.classList.remove('hidden');
+        });
+        
+        switchToLogin.addEventListener('click', () => {
+            registerModal.classList.add('hidden');
+            loginModal.classList.remove('hidden');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+            if (e.target === registerModal) {
+                registerModal.classList.add('hidden');
+            }
+        });
+        
+        // Form submissions
+        // Não bloqueie o envio dos formulários, deixe o HTML enviar para o backend
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            // Não usar e.preventDefault();
+            // O formulário será enviado para /login (backend Flask)
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            // Não usar e.preventDefault();
+            // O formulário será enviado para /register (backend Flask)
+        });
+
+        setTimeout(function() {
+    const flashes = document.querySelectorAll('.flash-message');
+    flashes.forEach(f => f.style.display = 'none');
+  }, 3000);
+    </script>
+</body>
+</html>
